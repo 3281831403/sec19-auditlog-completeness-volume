@@ -7,7 +7,12 @@ import struct
 _MAGIC = b"S19W"
 _CLASSES = 6
 _MIN_CELLS = 6
-_MAX_CELLS = 256
+# Wire budget for one serialized plan: 96 bytes. The payload is
+# 4 (magic) + 3 (header) + 2 * classes (params) + classes * cells (table),
+# so the calibration table may use at most (96 - 7 - 2 * classes) // classes
+# cells per class regardless of sample count.
+_SIZE_BUDGET = 96
+_MAX_CELLS = (_SIZE_BUDGET - 7 - 2 * _CLASSES) // _CLASSES
 _SLOPE_STEP = 50.0
 
 
